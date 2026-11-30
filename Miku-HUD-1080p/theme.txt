@@ -1,0 +1,80 @@
+# ──────────────────────────────────────────────────────────────────────────
+#  // MIKU START — Miku HUD theme for GRUB 2
+#  Inspired by "Arch-chan Grub / LINK START" by TomorrowX6
+#  Palette: night blue · Miku teal #39C5BB · magenta #FF3DAE
+#  Font: Caskaydia Cove Nerd Font Mono (OFL-1.1), embedded as PF2
+#  Reference canvas: 1920x1080 (absolute pixel geometry)
+# ──────────────────────────────────────────────────────────────────────────
+
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#02060F"
+
+# GRUB console (press C) using the same visual language.
+# NOTE: global properties must be quoted strings; GRUB rejects bare numbers.
+terminal-font: "Miku Term Regular 14"
+terminal-box: "terminal_box_*.png"
+terminal-left: "154"
+terminal-top: "108"
+terminal-width: "1613"
+terminal-height: "842"
+terminal-border: "0"
+
+# ── boot menu, positioned over the panel baked into the background ───────
++ boot_menu {
+    left = 126
+    top = 416
+    width = 818
+    height = 328
+
+    item_font = "Miku Term Regular 19"
+    selected_item_font = "Miku Term Bold 19"
+    item_color = "#A8BFD0"
+    selected_item_color = "#EAFBFF"
+
+    item_height = 52
+    item_spacing = 6
+    item_padding = 16
+
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+
+    selected_item_pixmap_style = "select_*.png"
+
+    scrollbar = true
+    scrollbar_width = 4
+    scrollbar_frame = "sb_frame_*.png"
+    scrollbar_thumb = "sb_thumb_*.png"
+    scrollbar_thumb_overlay = true
+    scrollbar_slice = east
+    scrollbar_right_pad = 4
+}
+
+# ── timeout bar (fills with teal) ────────────────────────────────────────
++ progress_bar {
+    id = "__timeout__"
+    left = 110
+    top = 816
+    width = 520
+    height = 12
+    bar_style = "progress_frame_*.png"
+    highlight_style = "progress_hl_*.png"
+    highlight_overlay = true
+    fg_color = "#39C5BB"
+    bg_color = "#02060F"
+}
+
+# ── numeric timeout readout ──────────────────────────────────────────────
++ label {
+    id = "__timeout__"
+    left = 110
+    top = 862
+    width = 520
+    height = 26
+    align = "center"
+    font = "Miku Term Regular 14"
+    color = "#8FF3EA"
+    text = "AUTO-EXEC IN %d SEC :: PRESS ANY KEY TO ABORT"
+}
